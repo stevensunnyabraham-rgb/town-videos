@@ -60,8 +60,8 @@ function labelBox(w, h, d, lines, bg, fg, size) {
 
 // ---------- faces ----------
 const faceCache = {};
-function faceTex(skin, expr, acc = '', lashes = false) {
-  const key = [skin, expr, acc, lashes].join('|'); if (faceCache[key]) return faceCache[key];
+function faceTex(skin, expr, acc = '', lashes = false, open = false) {
+  const key = [skin, expr, acc, lashes, open].join('|'); if (faceCache[key]) return faceCache[key];
   const t = canvasTex(256, 256, (g) => {
     g.fillStyle = skin; g.fillRect(0, 0, 256, 256);
     g.lineCap = 'round'; g.lineJoin = 'round';
@@ -90,7 +90,8 @@ function faceTex(skin, expr, acc = '', lashes = false) {
     if (lashes || expr === 'smile' || expr === 'love') { g.fillStyle = 'rgba(255,110,130,0.35)'; g.beginPath(); g.ellipse(52, 172, 20, 12, 0, 0, 7); g.ellipse(204, 172, 20, 12, 0, 0, 7); g.fill(); }
     g.strokeStyle = '#15151c'; g.lineWidth = 9;
     g.beginPath();
-    if (expr === 'smile' || expr === 'love') { g.fillStyle = '#7a1f2b'; g.moveTo(92, 182); g.quadraticCurveTo(128, 232, 164, 182); g.closePath(); g.fill(); g.stroke(); }
+    if (open) { g.fillStyle = '#4a0f18'; g.beginPath(); g.ellipse(128, 198, 26, expr === 'shock' ? 30 : 20, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#e25563'; g.beginPath(); g.ellipse(128, 210, 14, 7, 0, 0, 7); g.fill(); }
+    else if (expr === 'smile' || expr === 'love') { g.fillStyle = '#7a1f2b'; g.moveTo(92, 182); g.quadraticCurveTo(128, 232, 164, 182); g.closePath(); g.fill(); g.stroke(); }
     else if (expr === 'worried') { g.arc(128, 222, 28, Math.PI + 0.5, -0.5); g.stroke(); }
     else if (expr === 'nervous') { g.moveTo(92, 200); for (let i = 0; i < 6; i++) g.lineTo(98 + i * 12, i % 2 ? 196 : 206); g.stroke(); g.fillStyle = '#7fd3ff'; g.beginPath(); g.ellipse(222, 64, 11, 18, 0, 0, 7); g.fill(); g.strokeStyle = '#15151c'; g.lineWidth = 4; g.stroke(); }
     else if (expr === 'shock') { g.fillStyle = '#4a0f18'; g.ellipse(128, 200, 20, 28, 0, 0, 7); g.fill(); g.stroke(); }
@@ -148,7 +149,8 @@ function makeChar(o = {}) {
     g.add(A);
   });
   const head = new THREE.Group(); head.position.y = 2.45; g.add(head);
-  const faceMat = new THREE.MeshToonMaterial({ map: faceTex(skin, o.expr || 'neutral', o.acc || '', !!o.lashes), gradientMap: grad });
+  let curExpr = o.expr || 'neutral', curAcc = o.acc || '', mouthOpen = false;
+  const faceMat = new THREE.MeshToonMaterial({ map: faceTex(skin, curExpr, curAcc, !!o.lashes), gradientMap: grad });
   const hm = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.05, 1.05), [skinM, skinM, skinM, skinM, faceMat, skinM]);
   hm.castShadow = true; hm.position.y = 0.56; addOutline(hm, 0.06); head.add(hm);
   [-1, 1].forEach(s => { const e = box(0.12, 0.3, 0.22, skinM, false, 0.035); e.position.set(0.58 * s, 0.55, 0); head.add(e); });
@@ -168,12 +170,15 @@ function makeChar(o = {}) {
   }
   if (o.bow) { const b = box(0.5, 0.22, 0.14, lam(o.bow), false, 0.03); b.position.set(0, 2.42, 0.38); g.add(b); }
   if (o.scale) g.scale.setScalar(o.scale);
-  return {
-    g, head, armL, armR, legL, legR, faceMat, skin, nose, torso,
-    setExpr(e, acc = o.acc || '') { faceMat.map = faceTex(skin, e, acc, !!o.lashes); faceMat.needsUpdate = true; },
+  const api = {
+    g, head, armL, armR, legL, legR, faceMat, skin, nose, torso, spk: o.spk || null,
+    setExpr(e, acc = o.acc || '') { curExpr = e; curAcc = acc; faceMat.map = faceTex(skin, e, acc, !!o.lashes, mouthOpen); faceMat.needsUpdate = true; },
+    setMouth(op) { if (op === mouthOpen) return; mouthOpen = op; faceMat.map = faceTex(skin, curExpr, curAcc, !!o.lashes, op); faceMat.needsUpdate = true; },
     walk(t, amp = 0.6) { const s = Math.sin(t * 9); legL.rotation.x = s * amp; legR.rotation.x = -s * amp; armL.rotation.x = -s * amp; armR.rotation.x = s * amp; g.position.y = Math.abs(Math.cos(t * 9)) * 0.08; },
   };
+  CHARS.push(api); return api;
 }
+let CHARS = []; // characters built for the current shot; tail.js flaps the mouth of any whose .spk is speaking
 
 // ---------- houses ----------
 const WALLS = ['#f4a261', '#e76f51', '#90be6d', '#f9c74f', '#a3c4f3', '#ffadad', '#cdb4db', '#f1faee'];

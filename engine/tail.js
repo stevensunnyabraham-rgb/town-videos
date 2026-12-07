@@ -31,9 +31,10 @@ window.renderFrame = (f) => {
   const t = f / FPS;
   let idx = shots.findIndex(s => f >= s.f0 && f < s.f1); if (idx < 0) idx = shots.length - 1;
   const shot = shots[idx];
-  if (idx !== cur) { const S = world({ ...shot.w }); post = null; upd = SHOTS[shot.name](S); shotPost = post; window._S = S; cur = idx; }
+  if (idx !== cur) { CHARS = []; const S = world({ ...shot.w }); post = null; upd = SHOTS[shot.name](S); shotPost = post; window._S = S; cur = idx; }
   const lt = (f - shot.f0) / FPS, d = (shot.f1 - shot.f0) / FPS;
   upd(lt, d);
+  CHARS.forEach(c => { if (!c.spk) return; const L = timing.find(l => l.spk === c.spk && t >= l.start && t < l.start + l.dur); c.setMouth(!!L && Math.sin(t * 30) > -0.2); if (L) c.head.rotation.z = (c.head.rotation.z || 0) * 0.5 + Math.sin(t * 7) * 0.03; });
   renderer.render(window._S.scene, cam);
   ctx.drawImage(renderer.domElement, 0, 0);
   if (shotPost) shotPost(lt, d);
