@@ -1,6 +1,6 @@
 # In This Town: automatic Shorts pipeline
 
-Every run makes ONE new 60-second vertical "In This Town" comedy Short, uploads it to Steven's YouTube channel, and sends him a notification. Work in `/home/claude/town-videos` (clone it if missing).
+Every run makes ONE new 60-second vertical "In This Town" comedy Short, uploads it to Steven's YouTube channel and his Instagram (as a Reel), and sends him a notification. Work in `/home/claude/town-videos` (clone it if missing).
 
 ## The format
 - An impossible rule, said like it's normal: "In this town, every ___."
@@ -24,8 +24,9 @@ Every run makes ONE new 60-second vertical "In This Town" comedy Short, uploads 
 7. **Sound:** write `audio.py` (start from examples/nose/audio.py) with music that stops before the payoff and sound effects timed to the shots, and run it. Then `./mix.sh FINAL.mp4`. Check that the duration is 60s and grab 4–6 frames from the final file to confirm it.
 8. **Publish the file:** copy it to `videos/YYYY-MM-DD-slug.mp4` in the repo root, commit (end the message with the attribution lines), and `git -c push.negotiate=true push origin main`. Its public URL is `https://raw.githubusercontent.com/stevensunnyabraham-rgb/town-videos/main/videos/FILE.mp4`. Check it with `curl -sI` (expect 200).
 9. **Upload to YouTube** with the Windsor.ai for Social Media connector: `execute_action` with connector `youtube`, account `167434`, action `upload_video`, params: video_url (above), title (≤100 chars, ends with ` #Shorts`), description (2–4 lines with the rule and a teaser, then `#InThisTown #Shorts #Comedy #Animation #Funny`), tags, `category_id: "23"`, `made_for_kids: false`, `privacy_status: "public"`. Steven asked for automatic public posting.
-10. **Log it:** add a line to `stories.md` (date | title | rule | YouTube URL), commit and push.
-11. **Notify Steven** with the PushNotification tool, worded exactly like this: `Hey Steven, 1 upload complete ✅ "TITLE" youtube.com/shorts/VIDEO_ID`. If the upload failed, send `Hey Steven, upload failed: SHORT REASON` instead, and don't retry more than once.
+9b. **Post to Instagram as a Reel** with the same connector: `execute_action` with connector `instagram`, account `17841411560196761` (nobodyknowswhytv7), action `create_video_post`, params: video_url (same raw URL), caption (rule + teaser + `#inthistown #comedy #animation #funny #reels #funnyvideos #relatable`, under 2200 chars), `share_to_feed: true`, `thumb_offset: 3500`, `is_ai_generated: true`. If Instagram fails but YouTube worked, keep going and mention it in the notification.
+10. **Log it:** add a line to `stories.md` (date | title | rule | YouTube URL | Instagram media id), commit and push.
+11. **Notify Steven** with the PushNotification tool, worded exactly like this: `Hey Steven, 1 upload complete ✅ "TITLE" on YouTube + Instagram youtube.com/shorts/VIDEO_ID` (if only one platform worked, name only that one and add `(Instagram failed: REASON)` or the YouTube equivalent). If the upload failed, send `Hey Steven, upload failed: SHORT REASON` instead, and don't retry more than once.
 
 ## Known pitfalls
 - The camera must not sit inside a character or object: a camera inside a black outline shell renders as solid black.
