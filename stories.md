@@ -9,6 +9,7 @@ date | title | rule | YouTube | Instagram
 2026-12-07 | He Comes When You Sleep | special: horror-comedy, the creature is a librarian in finals week | not uploaded - sent to Steven | -
 2026-12-07 | The 3 AM Knock | special: 3 AM monster is Derek from furniture rental collections; Grandma Betty is the final boss | not uploaded - sent to Steven | -
 2026-12-07 | Dingle's Birthday | special: everyone flees Dingle's birthday; it's a 4,892-slide presentation | not uploaded - sent to Steven | -
+2026-12-07 | Grandma Gigi, Queen of Rizz | special: 87-year-old grandma outdances Chad Bongo at the dance club; grandpa crashes in | not uploaded - sent to Steven | -
 
 ## Earlier stories (not uploaded, avoid repeating)
 - every house grows one floor every night (Maya's house shrinks)
