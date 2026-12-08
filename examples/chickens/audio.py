@@ -1,0 +1,83 @@
+import numpy as np, soundfile as sf
+sr=48000; T=60; mix=np.zeros(T*sr); bed=np.zeros(T*sr); rng=np.random.default_rng(4)
+def add(sig,t,g=1.0,buf=None):
+    b=mix if buf is None else buf; i=int(t*sr); n=min(len(sig),len(b)-i)
+    if n>0: b[i:i+n]+=sig[:n]*g
+def env(n,a=0.005,r=None):
+    e=np.ones(n); na=max(1,int(a*sr)); e[:na]=np.linspace(0,1,na)
+    if r: nr=int(r*sr); e[-nr:]*=np.linspace(1,0,nr)
+    return e
+def pluck(f,d=0.3):
+    n=int(d*sr); N=int(sr/f); buf=rng.uniform(-1,1,N); out=np.zeros(n)
+    for i in range(n): out[i]=buf[i%N]; buf[i%N]=0.5*(buf[i%N]+buf[(i+1)%N])*0.995
+    return out*env(n,0.002,0.05)
+def sine(f,d,decay=6):
+    t=np.arange(int(d*sr))/sr; return np.sin(2*np.pi*f*t)*np.exp(-decay*t)
+def noise(d,smooth=1): x=rng.normal(0,1,int(d*sr)); return np.convolve(x,np.ones(smooth)/smooth,'same') if smooth>1 else x
+# --- bouncy plucked music, 116 bpm, stops at 45.2 before the reveal ---
+beat=60/116; END=45.1
+N={'C4':261.6,'E4':329.6,'G4':392,'A4':440,'F4':349.2,'D4':293.7,'B3':246.9,'C5':523.3,'G3':196,'A3':220}
+prog=[(['C4','G4','E4','G4'],65.4),(['F4','C5','A4','C5'],87.3),(['A3','E4','C4','E4'],55),(['G3','D4','B3','D4'],49)]
+cache={}; t=0.0; bar=0
+while t<END:
+    pat,bass=prog[bar%4]
+    for k in range(8):
+        tt=t+k*beat/2
+        if tt>=END: break
+        nn=pat[k%4]
+        if nn not in cache: cache[nn]=pluck(N[nn])
+        g=0.17 if tt<36.4 else 0.08
+        add(cache[nn],tt,g)
+        if k%2==1: add(noise(0.025)*env(int(0.025*sr),0.001,0.02),tt,0.035)
+    for k in (0,3,4):
+        tt=t+k*beat/2
+        if tt<END: add(sine(bass*2,0.35,6),tt,0.3 if tt<36.4 else 0.15)
+    t+=4*beat; bar+=1
+# --- soft bell/pad bed (kept under -18 dB) ---
+def bell(f,d=1.2):
+    tt=np.arange(int(d*sr))/sr; s=np.sin(2*np.pi*f*tt)+0.4*np.sin(2*np.pi*2*f*tt)*np.exp(-3*tt); return s*np.exp(-2.8*tt)*np.minimum(1,tt*200)
+def pad(f,d):
+    tt=np.arange(int(d*sr))/sr; s=sum(np.sin(2*np.pi*f*k*tt+np.sin(2*np.pi*0.3*tt)*0.3)/k for k in (1,2,3)); return s*np.minimum(1,tt/1.0)*np.minimum(1,(d-tt)/1.0)
+for t0,f in ((0,130.8),(11,174.6),(22,130.8),(33,196)): add(pad(f,11.5),t0,0.03,bed)
+bed[int(45.1*sr):]=0
+for t0,f in ((49.4,130.8),(53.6,174.6)): add(pad(f,4.6),t0,0.025,bed)
+C=[523.3,659.3,784,659.3]; tt=0.5; k=0
+while tt<44.5: add(bell(C[k%4],0.9),tt,0.02,bed); tt+=beat*2; k+=1
+# --- sfx ---
+def boing(d=0.35,f0=200,f1=900):
+    n=int(d*sr); tt=np.arange(n)/sr; f=f0+(f1-f0)*(tt/d)**0.5; return np.sin(2*np.pi*np.cumsum(f)/sr+8*np.sin(2*np.pi*14*tt))*env(n,0.005,0.08)
+def pop(): n=int(0.09*sr); tt=np.arange(n)/sr; return np.sin(2*np.pi*np.cumsum(900-6000*tt)/sr)*np.exp(-40*tt)
+def chime(): return sum(sine(f,0.9,5)*g for f,g in ((1568,0.5),(2093,0.35),(2637,0.25)))
+def thud(): return sine(55,0.4,9)+0.4*noise(0.4,20)*np.exp(-12*np.arange(int(0.4*sr))/sr)
+def bass_hit(d=1.2):
+    s=sine(45,d,2.5)+0.5*sine(90,d,4); c=0.3*noise(0.08,4)*env(int(0.08*sr),0.001,0.05); s[:len(c)]+=c; return s
+def whoosh(d=0.8): n=int(d*sr); return noise(d,40)*np.sin(np.linspace(0,np.pi,n))*3
+def scratch():
+    n=int(0.45*sr); tt=np.arange(n)/sr; f=900*np.abs(np.sin(2*np.pi*3.2*tt))+150; return noise(0.45,3)*np.sin(2*np.pi*np.cumsum(f)/sr)*np.exp(-2*tt)
+def jingle(): return sum(sine(f,0.25,14)*0.3 for f in (3200,4100,5300))
+def drum(): return sine(70,0.5,7)+0.2*noise(0.5,30)*np.exp(-15*np.arange(int(0.5*sr))/sr)
+def cricket():
+    n=int(0.3*sr); tt=np.arange(n)/sr; return np.sin(2*np.pi*4300*tt)*(np.sin(2*np.pi*30*tt)>0)*np.sin(np.linspace(0,np.pi,n))
+add(pop(),2.62,0.6); add(boing(0.25,250,1000),2.6,0.25); add(chime(),2.75,0.15)
+for k in np.arange(3.9,5.4,0.22): add(thud(),k,0.14); add(chime(),k,0.035)       # eggs raining
+add(bass_hit(0.9),6.05,0.8)                                                  # witness shout bass hit
+add(chime(),7.75,0.15)
+add(jingle(),10.05,0.6); add(jingle(),10.2,0.5)
+add(whoosh(1.2),10.9,0.35); add(whoosh(0.9),13.4,0.45)
+add(pop(),15.12,0.7)                                                         # comedic pop
+add(chime(),17.7,0.15); add(pop(),18.12,0.4)
+add(sine(1200,0.12,20),22.9,0.2); add(sine(1200,0.12,20),23.2,0.2)          # calculator beeps
+for k in np.arange(24.1,25.8,0.18): add(sine(1500+rng.integers(0,600),0.06,30),k,0.15)
+add(scratch(),26.3,0.5)                                                      # record scratch
+for k in np.arange(30.1,32.3,0.25): add(thud()*0.3,k,0.35)                  # marching
+for i in range(7): add(thud(),32.4+0.15+i*0.22+0.25,0.8)                     # SOLD signs
+add(thud(),34.95,1.0); add(boing(0.3,200,800),35.0,0.25)
+for i,k in enumerate(np.arange(37.6,41.2,0.6)): add(drum(),k,0.45+0.03*i)   # low suspense drums
+add(boing(0.2,300,1100),41.9,0.3)
+add(whoosh(0.6),43.55,0.4); add(chime(),43.7,0.25); add(sine(784,0.6,3)+sine(988,0.6,3)+sine(1175,0.6,3),43.75,0.12)
+add(sine(1760,0.5,6),50.3,0.15)                                              # menu ding
+for k in np.arange(54.1,55.6,0.55): add(cricket(),k,0.08)                    # awkward crickets
+add(bass_hit(1.6),58.4,0.9)                                                  # final bass hit
+out=mix+bed
+sf.write('sfx_music.wav',np.clip(out,-1,1).astype(np.float32),sr)
+print('peak bed dB', 20*np.log10(np.abs(bed).max()+1e-9))
