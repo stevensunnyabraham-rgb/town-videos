@@ -1,0 +1,93 @@
+[
+ [
+  "n",
+  "am_michael",
+  1.05,
+  "In this town, dogs walk humans on leashes.",
+  0.4
+ ],
+ [
+  "n",
+  "am_michael",
+  1.05,
+  "And nobody knows why.",
+  3.8
+ ],
+ [
+  "w",
+  "am_fenrir",
+  1.0,
+  "What in the waffle?!",
+  5.6
+ ],
+ [
+  "n",
+  "am_michael",
+  1.05,
+  "Every morning, Biscuit walks Gary.",
+  8.2
+ ],
+ [
+  "b",
+  "am_adam",
+  0.92,
+  "Sit. Good boy, Gary.",
+  11.0
+ ],
+ [
+  "r",
+  "am_onyx",
+  0.95,
+  "This was supposed to be a normal day.",
+  14.6
+ ],
+ [
+  "n",
+  "am_michael",
+  1.05,
+  "By noon, a bulldog was driving the bus.",
+  20.0
+ ],
+ [
+  "w",
+  "am_fenrir",
+  1.0,
+  "Bro, this is getting out of hand!",
+  26.0
+ ],
+ [
+  "n",
+  "am_michael",
+  1.05,
+  "Then Gary started acting strange. So Biscuit rushed him to the vet.",
+  31.0
+ ],
+ [
+  "r",
+  "am_onyx",
+  0.95,
+  "Authorities are still searching for an explanation.",
+  38.2
+ ],
+ [
+  "v",
+  "am_eric",
+  0.9,
+  "He has separation anxiety. From Wi-Fi.",
+  45.2
+ ],
+ [
+  "b",
+  "am_adam",
+  0.92,
+  "Leave it to me.",
+  51.4
+ ],
+ [
+  "g",
+  "am_puck",
+  0.85,
+  "Awooooooo!",
+  54.6
+ ]
+]
