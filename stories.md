@@ -7,6 +7,7 @@ date | title | rule | YouTube | Instagram
 2026-12-07 | Nobody Can Walk \| Nobody Knows Why | everyone can only sprint (ep 02) | not uploaded - sent to Steven | -
 2026-12-07 | Babies Have Jobs \| Nobody Knows Why | newborns arrive wearing business suits (ep 03) | not uploaded - sent to Steven | -
 2026-12-07 | He Comes When You Sleep | special: horror-comedy, the creature is a librarian in finals week | not uploaded - sent to Steven | -
+2026-12-07 | The 3 AM Knock | special: 3 AM monster is Derek from furniture rental collections; Grandma Betty is the final boss | not uploaded - sent to Steven | -
 
 ## Earlier stories (not uploaded, avoid repeating)
 - every house grows one floor every night (Maya's house shrinks)
