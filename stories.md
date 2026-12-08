@@ -11,6 +11,7 @@ date | title | rule | YouTube | Instagram
 2026-12-07 | Dingle's Birthday | special: everyone flees Dingle's birthday; it's a 4,892-slide presentation | not uploaded - sent to Steven | -
 2026-12-07 | Grandma Gigi, Queen of Rizz | special: 87-year-old grandma outdances Chad Bongo at the dance club; grandpa crashes in | not uploaded - sent to Steven | -
 2026-12-07 | Chickens Become Billionaires \| Nobody Knows Why | chickens lay solid gold eggs (ep 04); restaurant where nobody orders chicken, farmer asks for ketchup | not uploaded (YouTube 1/day limit; Instagram token expired) - video at videos/2026-12-07-chickens-become-billionaires.mp4 | -
+2026-12-08 | Dogs Own Humans \| Nobody Knows Why | dogs walk humans on leashes (ep 06); bulldog bus driver, vet diagnoses Wi-Fi separation anxiety, router switched off, Gary howls | https://www.youtube.com/shorts/xBIx5kt4KrE | not posted (Instagram token invalidated - reconnect in Windsor.ai)
 
 ## Earlier stories (not uploaded, avoid repeating)
 - every house grows one floor every night (Maya's house shrinks)
