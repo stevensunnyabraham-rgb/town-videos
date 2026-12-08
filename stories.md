@@ -10,6 +10,7 @@ date | title | rule | YouTube | Instagram
 2026-12-07 | The 3 AM Knock | special: 3 AM monster is Derek from furniture rental collections; Grandma Betty is the final boss | not uploaded - sent to Steven | -
 2026-12-07 | Dingle's Birthday | special: everyone flees Dingle's birthday; it's a 4,892-slide presentation | not uploaded - sent to Steven | -
 2026-12-07 | Grandma Gigi, Queen of Rizz | special: 87-year-old grandma outdances Chad Bongo at the dance club; grandpa crashes in | not uploaded - sent to Steven | -
+2026-12-07 | Chickens Become Billionaires \| Nobody Knows Why | chickens lay solid gold eggs (ep 04); restaurant where nobody orders chicken, farmer asks for ketchup | not uploaded (YouTube 1/day limit; Instagram token expired) - video at videos/2026-12-07-chickens-become-billionaires.mp4 | -
 
 ## Earlier stories (not uploaded, avoid repeating)
 - every house grows one floor every night (Maya's house shrinks)
