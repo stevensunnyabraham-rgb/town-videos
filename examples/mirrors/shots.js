@@ -249,7 +249,7 @@ const SHOTS = {
     return (lt, d) => { [sq, sq2].forEach((c, i) => { const s = Math.abs(Math.sin(lt * 4 + i)); c.legL.rotation.x = c.legR.rotation.x = -s * 1.2; c.g.position.y = -s * 0.55; c.armL.rotation.x = c.armR.rotation.x = -1.5; });
       const bt = lt - T; if (bt < 0.45) { const k = bt / 0.45; ball.position.set(lerp(-4, 0.2, k), 3.4 + Math.sin(k * Math.PI) * 1.2, lerp(0, 1.3, k)); } else { const k = bt - 0.45; ball.position.set(0.2 + k * 3.2, 4.05 + k * 2.5 - k * k * 6, 1.3 + k * 0.4); }
       ball.rotation.z = -lt * 8; r.head.rotation.x = bt > 0.45 && bt < 0.75 ? 0.12 : 0; r.g.position.y = bt > 0.45 && bt < 0.6 ? -0.06 : 0; r.armL.rotation.x = Math.sin(lt * 2) * 0.1;
-      const p = ease(clamp(lt / d)); look(lerp(0.9, 0.4, p), 3.3, lerp(7.8, 6.6, p), 0.1, 2.9, 1.0, bt > 0.45 && bt < 0.7 ? 0.04 : 0, lt); };
+      const p = ease(clamp(lt / d)); look(lerp(0.9, 0.4, p), 3.3, lerp(6.6, 6.0, p), 0.1, 2.9, 1.0, bt > 0.45 && bt < 0.7 ? 0.04 : 0, lt); };
   },
   squatLine(S) {
     const ms = gymRoom(S, { expr: 'smile', allFaces: true });
