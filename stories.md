@@ -16,4 +16,4 @@ date | title | rule | YouTube | Instagram
 ## Earlier stories (not uploaded, avoid repeating)
 - every house grows one floor every night (Maya's house shrinks)
 - every house grows one floor every night (grandma waters the foundations; "grow my property")
-2026-12-08 | Money Rains \| Nobody Knows Why | banknotes fall from the clouds (ep 07); buckets, weather "chance of twenties", mansion only takes cookies, giant toddler shaking a board game box, mom vacuums it all up + the mayor's hat | not uploaded (Windsor YouTube 1/day limit; retried 2026-12-08 22:41 UTC, still capped) - video at videos/2026-12-08-money-rains.mp4 | not posted (Instagram token invalidated - reconnect in Windsor.ai)
+2026-12-08 | Money Rains \| Nobody Knows Why | banknotes fall from the clouds (ep 07); buckets, weather "chance of twenties", mansion only takes cookies, giant toddler shaking a board game box, mom vacuums it all up + the mayor's hat | https://www.youtube.com/shorts/HWVQCzGd-K8 (published 2026-12-09) | not posted (Instagram token invalidated - reconnect in Windsor.ai)
