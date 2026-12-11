@@ -1,5 +1,8 @@
 # Episode 10: Immortal town
 
+> **STATUS (2026-12-11):** Rendered and ready: `videos/2026-12-11-immortal-town.mp4` (raw URL returns 200; work files in examples/immortal). Upload blocked: YouTube 1/day Windsor cap (ep 09 used today's slot; resets midnight Pacific) and Instagram token invalidated (reconnect in Windsor.ai). Next run: upload this file as-is (title "Immortal Town | Nobody Knows Why #Shorts"), don't rebuild.
+
+
 Immortal town
  Generation brief. Create a polished Minecraft-inspired 3D voxel comedy short, 1080 × 1920, 30 fps. Crisp block
  geometry, expressive pixel faces, warm daylight and purple accents, readable silhouettes, smooth motion and
