@@ -1,6 +1,6 @@
 # Episode 10: Immortal town
 
-> **STATUS (2026-12-11, 21:55 UTC):** Rendered and ready: `videos/2026-12-11-immortal-town.mp4` (re-rendered: fry-box logo changed from a brand-like yellow "M" to a generic "FS"; raw URL returns 200; work files in examples/immortal). Upload blocked again: YouTube 1/day Windsor cap (ep 09 used today's slot; resets midnight Pacific = 08:00 UTC) and Instagram token invalidated (reconnect in Windsor.ai). Next run: upload this file as-is (title "Immortal Town | Nobody Knows Why #Shorts"), don't rebuild.
+> **STATUS (2026-12-11, 21:55 UTC):** Rendered and ready: `videos/2026-12-11-immortal-town.mp4` (re-rendered: fry-box logo changed from a brand-like yellow "M" to a generic "FS"; raw URL returns 200; work files in examples/immortal). Upload blocked again: YouTube 1/day Windsor cap (ep 09 used today's slot; resets midnight Pacific = 08:00 UTC) and Instagram token invalidated (reconnect in Windsor.ai). Retried 2026-12-11 19:41 run: YouTube still at 1/day cap, Instagram token still invalid. Next run: upload this file as-is (title "Immortal Town | Nobody Knows Why #Shorts"), don't rebuild.
 
 
 Immortal town
