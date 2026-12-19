@@ -1,0 +1,47 @@
+exec(open('audio_base.py').read())
+def rip(d=0.35): n=int(d*sr); return noise(d,2)*(0.5+0.5*np.abs(np.sin(np.linspace(0,60,n))))*env(n,0.005,0.1)
+def printer(d): n=int(d*sr); tt=np.arange(n)/sr; return (np.sign(np.sin(2*np.pi*95*tt))*0.25+0.25*noise(d,3))*(0.6+0.4*(np.sin(2*np.pi*14*tt)>0))*env(n,0.02,0.05)
+def kaching():
+    a=ding(1760)*0.7; j=jingle(); a[:len(j)]+=j*0.8; return a
+music(42.8, quiet=35.3, resume=48.8, seed_prog=1)
+# cold open
+add(whoosh(0.8),0.0,0.3)
+for i,t0 in enumerate((0.25,0.6,0.95)): add(kaching(),t0,0.18); add(pop(),t0,0.25)
+for k in np.arange(0.2,2.0,0.3): add(step(),k,0.07)
+add(whoosh(0.5),1.95,0.2); add(printer(1.2),2.4,0.12); add(kaching(),2.6,0.15); add(jingle(),3.0,0.1)
+add(boing(0.35,250,900),4.4,0.22); add(thud(),4.9,0.25); add(whoosh(0.4),4.4,0.12)
+add(bass_hit(0.9),5.95,0.6)
+# jogger
+for k in np.arange(8.0,9.4,0.15): add(step(),k,0.09)
+add(squeak(0.3,1800,1200),9.4,0.06); add(whoosh(0.3),9.3,0.1)
+add(printer(1.3),10.0,0.14); add(ding(1500),11.3,0.12)
+add(boing(0.3,300,1000),12.2,0.15); add(sparkle(),11.9,0.05)
+add(pop(),14.6,0.6)
+# park
+add(whoosh(0.5),17.25,0.15)
+for k in (17.8,18.6,19.9): add(squeal(0.25),k,0.012)
+add(sizzle(2.0),19.6,0.04)
+add(squeak(0.35,700,1400),21.95,0.12); add(boing(0.25,500,300),22.05,0.12)
+add(whoosh(0.5),23.7,0.2); add(scratch(),24.0,0.45)
+# thundercloud
+add(rumble(1.8),26.8,0.45); add(whoosh(1.0),26.8,0.25); add(thud(),27.9,0.3)
+add(rumble(1.2),28.6,0.2)
+add(sparkle(),31.2,0.05); add(rumble(0.8),32.7,0.25)
+add(zap(0.4),33.95,0.22); add(bass_hit(0.6),33.95,0.3); add(noise(0.6,3)*np.exp(-np.linspace(0,6,int(0.6*sr))),33.95,0.2); add(thud(),34.05,0.35)
+add(horn(0.5),34.4,0.06)
+for k in np.arange(34.7,36.5,0.33): add(step(),k,0.07)
+# the plan
+add(whoosh(1.2),39.4,0.25); add(chime(),40.6,0.12); add(sparkle(),40.8,0.08)
+add(thud(),42.0,0.2); add(pop(),42.0,0.2)
+add(printer(0.5),43.1,0.05)
+add(thud(),45.5,0.35); add(clap(),45.5,0.3)
+for k in np.arange(47.8,48.7,0.42): add(cricket(),k,0.03)
+# cancel
+add(rip(0.4),49.5,0.14); add(thud(),49.5,0.2); add(rustle(0.4),49.8,0.15)
+add(pop(),51.15,0.4); add(chime(),51.2,0.14); add(sparkle(),51.25,0.1); add(sizzle(2.2),51.5,0.05)
+for k in np.arange(53.6,55.8,0.14): add(step(),k,0.08)
+add(whoosh(0.6),53.6,0.2)
+for k in np.arange(56.0,58.2,0.17): add(step(),k,0.03)
+add(wobble(0.6),56.4,0.04)
+add(bass_hit(1.6),58.4,0.62)
+finish()
