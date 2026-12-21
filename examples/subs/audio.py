@@ -1,0 +1,51 @@
+exec(open('audio_base.py').read())
+def typing(t0,n,rate=0.045,g=0.05):
+    for k in range(n): add(tick(),t0+k*rate+rng.uniform(0,0.01),g)
+def subpop(t,g=0.18): add(pop(),t,g); typing(t+0.03,8,0.04,0.04)
+def steps(t0,t1,rate=0.42,g=0.07):
+    for k in np.arange(t0,t1,rate): add(step(),k,g)
+music(44.1, quiet=33.5, resume=48.3, seed_prog=1)
+# cold open
+add(whoosh(0.8),0.0,0.2); steps(0.1,2.0,0.38,0.05)
+for t in (0.15,0.55,0.95): subpop(t)
+subpop(2.25,0.22); add(boing(0.3,300,700),2.9,0.06)
+for i in range(5): subpop(3.7+i*0.22,0.15)
+add(bass_hit(0.9),5.9,0.6); add(whoosh(0.4),5.85,0.15); subpop(5.9,0.2)
+# school
+add(rustle(0.5),8.3,0.12); add(squeak(0.2,2000,2600),8.5,0.03); subpop(8.8,0.2)
+for t in (10.1,10.45,10.8): subpop(t,0.15)
+subpop(12.4,0.2); add(boing(0.25,500,250),14.0,0.08)
+add(pop(),14.95,0.45); add(sparkle(),15.0,0.06); subpop(16.0,0.18)
+# elevator
+add(ding(1320),18.1,0.14); add(ding(1047),18.35,0.1); add(rumble(4.0),18.2,0.05)
+for t in (18.7,19.2,19.6,20.0): subpop(t,0.15)
+subpop(20.75,0.18); subpop(21.5,0.18)
+for i in range(10): add(beep(1600+i*60,0.06),22.35+i*0.09,0.08)
+subpop(22.4,0.15); subpop(22.85,0.18)
+add(scratch(),23.6,0.45); subpop(24.3,0.15); subpop(24.9,0.18)
+# town hall
+add(rumble(3.0),26.4,0.08); steps(26.5,28.0,0.4,0.06)
+for t in (26.7,27.2,28.6): subpop(t,0.16)
+for t in (30.3,30.9,31.6,32.3,32.8): add(snip(),t,0.12)
+add(pop(),31.2,0.25); typing(31.25,16,0.04,0.05); add(sadtrom(),31.5,0.05)
+subpop(32.25,0.15); subpop(32.55,0.15)
+steps(33.3,34.6,0.45,0.07); subpop(33.8,0.14); subpop(36.2,0.14)
+# control room
+add(whoosh(0.6),37.5,0.12); steps(37.5,39.0,0.4,0.06); subpop(38.4,0.14); add(slurp(0.7),38.6,0.08)
+for k in np.arange(39.6,40.9,0.11): add(tick(),k,0.06)
+subpop(41.65,0.16)
+for k in np.arange(42.5,44.0,0.35): add(beep(620,0.12),k,0.06)
+add(bass_hit(0.6),44.1,0.15)
+subpop(45.5,0.14)
+for k in np.arange(46.9,48.0,0.6): add(cricket(),k,0.03)
+# toggle off
+add(tick(),48.8,0.3); add(pop(),48.82,0.3); add(wobble(0.8),48.9,0.06); add(sparkle(),48.85,0.08)
+add(chime(),50.1,0.08)
+for i in range(4): add(pop(),50.3+i*0.25,0.25); add(whoosh(0.2),50.3+i*0.25,0.08)
+steps(50.0,52.4,0.4,0.05)
+# the narrator's caption
+add(pop(),52.75,0.3); typing(52.78,31,0.038,0.06); add(boing(0.4,400,200),54.1,0.06)
+for k in np.arange(54.6,58.2,1.2): add(cricket(),k,0.025)
+add(rustle(0.3),55.8,0.08)
+add(bass_hit(1.6),58.4,0.62)
+finish()
