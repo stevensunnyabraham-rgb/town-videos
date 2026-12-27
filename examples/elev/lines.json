@@ -1,0 +1,20 @@
+[
+["n", "am_michael", 1.05, "In this town, elevators refuse to move until riders discuss their feelings.", 0.4],
+["n", "am_michael", 1.05, "And nobody knows why.", null],
+["w", "am_fenrir", 1.0, "Certified bruh moment!", 7.2],
+["n", "am_michael", 1.05, "A banker admitted he hates Mondays.", 8.7],
+["b", "am_eric", 1.0, "I hate Mondays. And Tuesdays. Honestly, all of them.", 11.2],
+["a", "am_adam", 0.9, "Thank you for sharing. Going up.", 14.6],
+["r", "am_onyx", 0.95, "This was supposed to be a normal day.", 17.2],
+["n", "am_michael", 1.05, "By noon, whole crowds were sharing childhood memories.", 20.2],
+["l", "af_bella", 1.0, "My goldfish ran away. I still don't know how.", 23.7],
+["w", "am_fenrir", 1.0, "Bro, this is getting out of hand!", 27.0],
+["n", "am_michael", 1.05, "Then the mayor got stuck between floors.", 29.8],
+["m", "am_liam", 1.0, "I'm fine! I feel great! Everything is fine!", 32.3],
+["a", "am_adam", 0.9, "Ding. That sounded like denial.", 35.3],
+["r", "am_onyx", 0.95, "Authorities are still searching for an explanation.", 38.1],
+["n", "am_michael", 1.05, "Then the elevator started crying.", 42.0],
+["a", "am_adam", 0.88, "Everyone keeps pushing my buttons.", 44.8],
+["n", "am_michael", 1.05, "So the passengers hugged the control panel.", 49.4],
+["a", "am_adam", 0.9, "Doors opening.", 52.6]
+]
