@@ -1,0 +1,18 @@
+[
+["n", "am_michael", 1.05, "In this town, fish begin charging humans to swim.", 0.4],
+["n", "am_michael", 1.05, "And nobody knows why.", null],
+["w", "am_fenrir", 1.0, "Goofy ahh emergency!", 5.5],
+["n", "am_michael", 1.05, "The lifeguards got the first bill.", 7.8],
+["l", "am_liam", 1.0, "Twelve dollars... per splash?", 10.6],
+["r", "am_onyx", 0.95, "This was supposed to be a normal day.", 13.6],
+["n", "am_michael", 1.05, "Out on the waves, crabs opened toll booths.", 17.8],
+["k", "am_puck", 1.05, "Two shells, or no surfing, pal.", 20.6],
+["w", "am_fenrir", 1.0, "Bro, this is getting out of hand!", 24.3],
+["n", "am_michael", 1.05, "So the mayor dove down to meet the ocean's board of directors.", 27.0],
+["r", "am_onyx", 0.95, "Authorities are still searching for an explanation.", 35.0],
+["n", "am_michael", 1.05, "Then, the fish CEO called a press conference.", 39.6],
+["f", "am_eric", 0.92, "Introducing... the premium beach package.", 42.8],
+["f", "am_eric", 0.9, "Breathing is free. Looking at water costs extra.", 46.0],
+["n", "am_michael", 1.05, "Then, a shark asked for a refund.", 51.4],
+["s", "am_adam", 0.92, "I got wet. I want my money back.", 53.4]
+]
